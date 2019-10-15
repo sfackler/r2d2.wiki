@@ -1,9 +1,7 @@
 ## When no more connections are available?
 
-I couldn't find answers to this so I am asking here.
+It waits for the configured timeout and then returns an error: https://docs.rs/r2d2/0.8.5/r2d2/struct.Builder.html#method.connection_timeout
 
-What is the behavior when no connections are left in the pool?
+The default is 30s.
 
-Does a thread simply wait for an available connection or does it panic?
-
-Would be nice to have some documentation about this and other runtime behavior.
+There is also an idle timeout for the pooled connections. They will close if not used. Default is 10min.
